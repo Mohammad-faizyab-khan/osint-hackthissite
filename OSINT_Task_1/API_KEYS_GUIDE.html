@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Free OSINT sources and credential setup</title>
+<style>body{max-width:1100px;margin:42px auto;padding:0 24px;font:16px/1.65 Arial,sans-serif;color:#17243a}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:14px;border:1px solid #d6dde8;vertical-align:top;text-align:left}th{background:#203864;color:white}tr:nth-child(even){background:#f0f4f9}code,pre{font:14px Consolas,monospace}pre{background:#f0f4f9;padding:18px;overflow:auto}a{color:#2454a6}</style>
+<h1>Free OSINT sources and credential setup</h1><p>The updated report uses five primary sources. It records which authenticated requests succeeded and which needed free public fallback endpoints. No key is embedded in the project or report.</p>
+<table><tr><th>Source</th><th>Free route and setup</th><th>Result in this collection</th></tr>
+<tr><td>HackerTarget</td><td><a href="https://hackertarget.com/dns-lookup/">Free DNS lookup API</a>. No account or key required. Replaces SecurityTrails in the free edition.</td><td>DNS JSON responses for the www host and apex domain.</td></tr>
+<tr><td>Shodan</td><td><a href="https://book.shodan.io/developer-apis/internetdb/">InternetDB public API</a> needs no key. For the original keyed mode, get your own key from <a href="https://account.shodan.io/">Shodan Account</a>.</td><td>The supplied keyed host lookup returned HTTP 403. Free InternetDB supplied indexed ports, hostnames, CPEs and CVE associations.</td></tr>
+<tr><td>VirusTotal</td><td>Register for Community access, then open <a href="https://www.virustotal.com/gui/my-apikey">My API key</a>. Save it as VIRUSTOTAL_API_KEY.</td><td>Supplied key worked for domain reports. No scan submission endpoint was called.</td></tr>
+<tr><td>IPinfo</td><td><a href="https://support.ipinfo.io/hc/en-us/articles/34121895556242-Legacy-Free-API-vs-IPinfo-Lite">Legacy public endpoint</a> supports unkeyed access subject to limits. For Lite, obtain a token from the <a href="https://ipinfo.io/dashboard/lite">Lite dashboard</a> and save as IPINFO_TOKEN.</td><td>Supplied Lite token returned HTTP 403. The legacy public endpoint supplied country, city and ASN organization data.</td></tr>
+<tr><td>AbuseIPDB</td><td><a href="https://www.abuseipdb.com/register">Register</a>, verify email and create a key in <a href="https://www.abuseipdb.com/account/api/keys">API keys</a>. Save as ABUSEIPDB_API_KEY.</td><td>Supplied key worked for all five IP checks with a 90-day lookback. No abuse report was submitted.</td></tr></table>
+<h2>Configure another live run</h2><p>Copy .env.example to .env in the program folder. Enter your own keys after the equals signs. On Windows confirm the file is not named .env.txt. Keep this completed file out of the submission ZIP.</p>
+<pre>VIRUSTOTAL_API_KEY=YOUR_KEY
+ABUSEIPDB_API_KEY=YOUR_KEY
+SHODAN_API_KEY=YOUR_KEY_IF_AVAILABLE
+IPINFO_TOKEN=YOUR_TOKEN_IF_AVAILABLE</pre>
+<p>The optional SecurityTrails key is used only by the original strict edition. Google and Cloudflare DNS are supplemental free resolvers, not extra primary tools in the five-column comparison.</p>
+<pre>py -3 free_osint.py www.hackthissite.org --apex hackthissite.org --max-ips 5</pre>
+<p>HTTP 403 establishes that access was denied for the attempted endpoint. It does not, by itself, distinguish a wrong key from subscription or account permission restrictions. Check the official account dashboard before claiming the key is valid or buying access.</p>
+<h2>Assignment scope</h2><p>The free edition satisfies the updated request for free-source details. It does not claim the literal original requirement for five authenticated tools from the instructor's separate lab list. Public fallback data remains labeled throughout the report.</p>
+<p>IP address data attribution: <a href="https://ipinfo.io">IPinfo.io</a>. Guide checked on 21 November 2026.</p></html>

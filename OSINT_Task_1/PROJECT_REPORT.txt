@@ -1,0 +1,500 @@
+OSINT TASK 1
+IP and DNS information for HackThisSite
+
+Target: www.hackthissite.org
+Apex domain: hackthissite.org
+Collection started UTC: 2026-11-21T16:43:33+00:00
+Collection finished UTC: 2026-11-21T16:44:15+00:00
+Student name: To be completed
+Student ID: To be completed
+
+SCOPE AND METHOD
+Five primary tools: HackerTarget, Shodan, VirusTotal, IPinfo and AbuseIPDB.
+Google and Cloudflare DNS provide supplementary resolver checks.
+No paid subscription or active scan was used. Public fallback requests are labeled.
+Live sources with complete selected-query coverage: 5 of 5.
+Free mode replaces SecurityTrails with HackerTarget and may use public fallback APIs. It does not meet a literal requirement for five authenticated tools from the lab list.
+
+DETAILED FINDINGS
+
+1. Address scope
+Google DNS returned 5 IPv4 addresses for www.hackthissite.org: 137.74.187.100, 137.74.187.101, 137.74.187.102, 137.74.187.103, 137.74.187.104. The run enriched 5 of 5 public addresses. An empty AAAA response means this resolver returned no IPv6 record for this name at collection time.
+
+2. Indexed vulnerability associations
+Shodan InternetDB returned 6 distinct CVE identifiers across 4 of 5 selected addresses. Its documentation says the list can contain both verified and unverified associations, and its compact response does not identify which applies to each entry. These observations are leads for authorized validation, not confirmed exploitable vulnerabilities. The returned jQuery CPE is an indexed product fingerprint. Reference: https://book.shodan.io/developer-apis/internetdb/
+
+3. Network ownership and location
+IPinfo returned country codes FR and network labels AS16276 OVH SAS. City-level values are approximate network geolocation. They do not identify the website owner or a physical server location. AbuseIPDB's ISP label may use a more specific allocation name than IPinfo's routing organization.
+
+4. Indexed services on 137.74.187.100
+Shodan returned ports 80, 443; indexed CPEs: cpe:/a:jquery:jquery:1.8.1; indexed CVEs: CVE-2012-6708; CVE-2015-9251; CVE-2019-11358; CVE-2020-11022; CVE-2020-11023; CVE-2020-7656. Port numbers alone do not verify a protocol, a current listener or a website-specific service. An empty CVE list means no entries were returned, not that the host has no vulnerabilities.
+
+5. Indexed services on 137.74.187.101
+Shodan returned ports 80, 443; indexed CPEs: cpe:/a:jquery:jquery:1.8.1; indexed CVEs: CVE-2012-6708; CVE-2015-9251; CVE-2019-11358; CVE-2020-11022; CVE-2020-11023; CVE-2020-7656. Port numbers alone do not verify a protocol, a current listener or a website-specific service. An empty CVE list means no entries were returned, not that the host has no vulnerabilities.
+
+6. Indexed services on 137.74.187.102
+Shodan returned ports 80, 443; indexed CPEs: Not provided; indexed CVEs: Not provided. Port numbers alone do not verify a protocol, a current listener or a website-specific service. An empty CVE list means no entries were returned, not that the host has no vulnerabilities.
+
+7. Indexed services on 137.74.187.103
+Shodan returned ports 80, 443; indexed CPEs: cpe:/a:jquery:jquery:1.8.1; indexed CVEs: CVE-2012-6708; CVE-2015-9251; CVE-2019-11358; CVE-2020-11022; CVE-2020-11023; CVE-2020-7656. Port numbers alone do not verify a protocol, a current listener or a website-specific service. An empty CVE list means no entries were returned, not that the host has no vulnerabilities.
+
+8. Indexed services on 137.74.187.104
+Shodan returned ports 80, 443; indexed CPEs: cpe:/a:jquery:jquery:1.8.1; indexed CVEs: CVE-2012-6708; CVE-2015-9251; CVE-2019-11358; CVE-2020-11022; CVE-2020-11023; CVE-2020-7656. Port numbers alone do not verify a protocol, a current listener or a website-specific service. An empty CVE list means no entries were returned, not that the host has no vulnerabilities.
+
+9. VirusTotal assessment of www.hackthissite.org
+The snapshot dated 2026-11-20T10:52:50+00:00 reports malicious=0, suspicious=1, undetected=34, harmless=57, timeout=0. Flagged engines: Gridinsoft (suspicious: suspicious). These are third-party classifications, not a verified compromise finding. Undetected means the engine gave no detection verdict, not a clean verdict. The apex and www host are different indicators and can have different results.
+
+10. Historical certificate names for www.hackthissite.org
+The stored certificate subject is {"CN": "hackthisjogneh42n5o7gbzrewxee3vyu6ex37ukyvdw6jm66npakiyd.onion"}; its subject alternative names include hackthissite.org, www.hackthissite.org, hackthisjogneh42n5o7gbzrewxee3vyu6ex37ukyvdw6jm66npakiyd.onion. The saved validity interval is 2026-10-10 18:51:41 through 2027-04-27 18:51:40. A different common name alone is not evidence of a hostname mismatch when the requested hostname appears in the subject alternative names. This run did not validate the current certificate chain, revocation status or deployed certificate.
+
+11. VirusTotal assessment of hackthissite.org
+The snapshot dated 2026-11-20T14:23:38+00:00 reports malicious=0, suspicious=2, undetected=32, harmless=58, timeout=0. Flagged engines: alphaMountain.ai (suspicious: suspicious); Gridinsoft (suspicious: suspicious). These are third-party classifications, not a verified compromise finding. Undetected means the engine gave no detection verdict, not a clean verdict. The apex and www host are different indicators and can have different results.
+
+12. Historical certificate names for hackthissite.org
+The stored certificate subject is {"CN": "hackthisjogneh42n5o7gbzrewxee3vyu6ex37ukyvdw6jm66npakiyd.onion"}; its subject alternative names include hackthissite.org, www.hackthissite.org, hackthisjogneh42n5o7gbzrewxee3vyu6ex37ukyvdw6jm66npakiyd.onion. The saved validity interval is 2026-10-10 18:51:41 through 2027-04-27 18:51:40. A different common name alone is not evidence of a hostname mismatch when the requested hostname appears in the subject alternative names. This run did not validate the current certificate chain, revocation status or deployed certificate.
+
+13. AbuseIPDB evidence for 137.74.187.100
+Abuse confidence 0/100, 0 reports and 0 distinct reporters within the requested 90-day window. Last report: none returned. This measures reported IP abuse, not domain content safety. An address shared by unrelated sites can inherit unrelated reports.
+
+14. AbuseIPDB evidence for 137.74.187.101
+Abuse confidence 0/100, 0 reports and 0 distinct reporters within the requested 90-day window. Last report: 2025-02-28T12:28:30+00:00. This measures reported IP abuse, not domain content safety. An address shared by unrelated sites can inherit unrelated reports.
+
+15. Report timing for 137.74.187.101
+The API returned zero reports in the requested 90-day window and also returned a lastReportedAt value of 2025-02-28T12:28:30+00:00. The old timestamp can fall outside the report-count window, so it is retained separately rather than treated as a contradiction or discarded.
+
+16. AbuseIPDB evidence for 137.74.187.102
+Abuse confidence 0/100, 0 reports and 0 distinct reporters within the requested 90-day window. Last report: 2021-02-04T15:53:17+00:00. This measures reported IP abuse, not domain content safety. An address shared by unrelated sites can inherit unrelated reports.
+
+17. Report timing for 137.74.187.102
+The API returned zero reports in the requested 90-day window and also returned a lastReportedAt value of 2021-02-04T15:53:17+00:00. The old timestamp can fall outside the report-count window, so it is retained separately rather than treated as a contradiction or discarded.
+
+18. AbuseIPDB evidence for 137.74.187.103
+Abuse confidence 0/100, 0 reports and 0 distinct reporters within the requested 90-day window. Last report: 2023-07-19T06:15:24+00:00. This measures reported IP abuse, not domain content safety. An address shared by unrelated sites can inherit unrelated reports.
+
+19. Report timing for 137.74.187.103
+The API returned zero reports in the requested 90-day window and also returned a lastReportedAt value of 2023-07-19T06:15:24+00:00. The old timestamp can fall outside the report-count window, so it is retained separately rather than treated as a contradiction or discarded.
+
+20. AbuseIPDB evidence for 137.74.187.104
+Abuse confidence 0/100, 0 reports and 0 distinct reporters within the requested 90-day window. Last report: 2021-03-11T14:15:57+00:00. This measures reported IP abuse, not domain content safety. An address shared by unrelated sites can inherit unrelated reports.
+
+21. Report timing for 137.74.187.104
+The API returned zero reports in the requested 90-day window and also returned a lastReportedAt value of 2021-03-11T14:15:57+00:00. The old timestamp can fall outside the report-count window, so it is retained separately rather than treated as a contradiction or discarded.
+
+22. Nameservers
+For hackthissite.org, Google DNS returned NS: c.ns.buddyns.com.; f.ns.buddyns.com.; g.ns.buddyns.com.; h.ns.buddyns.com.; j.ns.buddyns.com.. Several hostnames can still depend on one DNS operator; nameserver count alone does not prove administrative diversity.
+
+23. Mail routing
+For hackthissite.org, Google DNS returned MX: 10 aspmx.l.google.com.; 20 alt1.aspmx.l.google.com.; 20 alt2.aspmx.l.google.com.; 30 aspmx2.googlemail.com.; 30 aspmx3.googlemail.com.; 30 aspmx4.googlemail.com.; 30 aspmx5.googlemail.com.. MX numeric priorities determine delivery preference; these are mail services for the apex, not the www host.
+
+24. Published TXT records
+For hackthissite.org, Google DNS returned TXT: Harica-9mEHYfxOM4FZwd9l0gG; Harica-PM9RrLqWMFZXTJCoEoK; Harica-j4XIi2sfw3LGADQVCuO; t-verify=e3f12c9c23e2e475563590326df31a12; v=spf1 a mx ip4:137.74.187.96 ip4:137.74.187.97 ip4:137.74.187.98 a:mail.hackthissite.org include:aspmx.googlemail.com include:spf.hackmail.org -all. The literal TXT policy is evidence; this run does not evaluate all SPF includes or test mail delivery.
+
+25. Certificate authority policy
+For hackthissite.org, Google DNS returned CAA: 0 iodef "mailto:admin@hackthissite.org"; 0 issue "harica.gr"; 0 issue "letsencrypt.org"; 0 issue "sectigo.com"; 0 issuewild "harica.gr"; 0 issuewild "letsencrypt.org"; 0 issuewild "sectigo.com". These CAA values describe issuance policy; they do not verify the current certificate's trust.
+
+26. Parent delegation signer
+For hackthissite.org, Google DNS returned DS: no records of this type. DS and DNSKEY observations must be interpreted with validation flags and query status; record presence alone is not an independent validation of the DNSSEC trust chain.
+
+27. DNS signing keys
+For hackthissite.org, Google DNS returned DNSKEY: no records of this type. DS and DNSKEY observations must be interpreted with validation flags and query status; record presence alone is not an independent validation of the DNSSEC trust chain.
+
+28. DMARC
+The _dmarc.hackthissite.org TXT lookup returned v=DMARC1;p=quarantine;sp=quarantine;fo=0:1:d:s;aspf=r;adkim=r;ri=86400;pct=25;rua=mailto:8rbjyycl@ag.dmarcian.eu;ruf=mailto:8rbjyycl@fr.dmarcian.eu;. DKIM selectors were not guessed or enumerated, so DKIM is not assessed. A published policy does not prove mail authentication succeeds.
+
+29. DMARC policy interpretation
+The published record contains p=quarantine, sp=quarantine, aspf=r and adkim=r. Quarantine expresses a preference for suspicious treatment of messages that fail DMARC. The r alignment value means relaxed alignment. The record also contains pct=25. Under historical RFC 7489 this was a sampling request; RFC 9989, published May 2026, removed pct and marks it historic. It therefore cannot be presented as a reliable current percentage-enforcement guarantee. Receiver behavior can differ. Review the published record against the current standard rather than assuming legacy tags are enforced. Reference: https://www.rfc-editor.org/rfc/rfc9989.html Appendix A.6
+
+30. DMARC failure-reporting syntax
+The observed fo value combines both 0 and 1. RFC 9989 defines those options as mutually exclusive. This warrants review of the published failure-reporting policy; this collection did not test how a receiver parses the tag or handles mail. Reference: https://www.rfc-editor.org/rfc/rfc9989.html Section 4.7
+
+31. SPF policy interpretation
+The observed SPF record lists a, mx, explicit IPv4 addresses and include mechanisms. Its -all ending requests an SPF fail for sources not matched earlier. The include chains and ten-DNS-lookup evaluation limit were not fully tested, so this is a policy observation rather than a successful SPF validation. Reference: https://www.rfc-editor.org/rfc/rfc7208.html
+
+32. CAA policy interpretation
+The issue values authorize named certificate authorities for applicable non-wildcard issuance; issuewild governs wildcard issuance when present. The observed authority values name harica.gr, letsencrypt.org, sectigo.com. An iodef value, when present, supplies a reporting destination. This is a DNS policy snapshot and does not verify a CA's issuance decisions. Reference: https://www.rfc-editor.org/rfc/rfc8659.html
+
+33. Resolver comparison for apex A
+Google and Cloudflare returned the same value set (5 versus 5 values). TTL and answer ordering are excluded from this comparison. Matching sets corroborate this observation; differences can reflect cache timing or response geography. Query status remains in the DNS evidence.
+
+34. Resolver comparison for apex AAAA
+Google and Cloudflare returned the same value set (0 versus 0 values). TTL and answer ordering are excluded from this comparison. Matching sets corroborate this observation; differences can reflect cache timing or response geography. Query status remains in the DNS evidence.
+
+35. Resolver comparison for apex NS
+Google and Cloudflare returned the same value set (5 versus 5 values). TTL and answer ordering are excluded from this comparison. Matching sets corroborate this observation; differences can reflect cache timing or response geography. Query status remains in the DNS evidence.
+
+36. Resolver comparison for apex MX
+Google and Cloudflare returned the same value set (7 versus 7 values). TTL and answer ordering are excluded from this comparison. Matching sets corroborate this observation; differences can reflect cache timing or response geography. Query status remains in the DNS evidence.
+
+37. Resolver comparison for apex TXT
+Google and Cloudflare returned different value sets (5 versus 5 values). TTL and answer ordering are excluded from this comparison. Matching sets corroborate this observation; differences can reflect cache timing or response geography. Query status remains in the DNS evidence.
+
+38. Resolver comparison for apex CAA
+Google and Cloudflare returned the same value set (7 versus 7 values). TTL and answer ordering are excluded from this comparison. Matching sets corroborate this observation; differences can reflect cache timing or response geography. Query status remains in the DNS evidence.
+
+39. Resolver comparison for apex DS
+Google and Cloudflare returned the same value set (0 versus 0 values). TTL and answer ordering are excluded from this comparison. Matching sets corroborate this observation; differences can reflect cache timing or response geography. Query status remains in the DNS evidence.
+
+CREDENTIAL AND SOURCE AUDIT
+Shodan | 137.74.187.100 | ACCESS_DENIED | API key attempted | 2026-11-21T16:44:02+00:00
+IPinfo | 137.74.187.100 | ACCESS_DENIED | API key attempted | 2026-11-21T16:44:02+00:00
+HackerTarget | www.hackthissite.org | OK | Free DNS JSON API; no API key | 2026-11-21T16:43:39+00:00
+HackerTarget | hackthissite.org | OK | Free DNS JSON API; no API key | 2026-11-21T16:43:41+00:00
+VirusTotal | www.hackthissite.org | OK | API key | 2026-11-21T16:43:43+00:00
+VirusTotal | hackthissite.org | OK | API key | 2026-11-21T16:44:01+00:00
+Shodan | 137.74.187.100 | OK | InternetDB public API; no API key | 2026-11-21T16:44:03+00:00
+IPinfo | 137.74.187.100 | OK | Legacy public endpoint; no API key | 2026-11-21T16:44:03+00:00
+AbuseIPDB | 137.74.187.100 | OK | API key | 2026-11-21T16:44:04+00:00
+Shodan | 137.74.187.101 | OK | InternetDB public API; no API key | 2026-11-21T16:44:05+00:00
+IPinfo | 137.74.187.101 | OK | Legacy public endpoint; no API key | 2026-11-21T16:44:06+00:00
+AbuseIPDB | 137.74.187.101 | OK | API key | 2026-11-21T16:44:06+00:00
+Shodan | 137.74.187.102 | OK | InternetDB public API; no API key | 2026-11-21T16:44:08+00:00
+IPinfo | 137.74.187.102 | OK | Legacy public endpoint; no API key | 2026-11-21T16:44:08+00:00
+AbuseIPDB | 137.74.187.102 | OK | API key | 2026-11-21T16:44:09+00:00
+Shodan | 137.74.187.103 | OK | InternetDB public API; no API key | 2026-11-21T16:44:10+00:00
+IPinfo | 137.74.187.103 | OK | Legacy public endpoint; no API key | 2026-11-21T16:44:11+00:00
+AbuseIPDB | 137.74.187.103 | OK | API key | 2026-11-21T16:44:11+00:00
+Shodan | 137.74.187.104 | OK | InternetDB public API; no API key | 2026-11-21T16:44:13+00:00
+IPinfo | 137.74.187.104 | OK | Legacy public endpoint; no API key | 2026-11-21T16:44:13+00:00
+AbuseIPDB | 137.74.187.104 | OK | API key | 2026-11-21T16:44:14+00:00
+
+INTERPRETATION LIMITS
+No score proves website safety. No CVE returned does not prove absence of vulnerabilities.
+Indexed ports are not fresh scan results and may describe shared infrastructure.
+AbuseIPDB sources some location and ISP metadata from IPinfo, so those fields are not independent evidence.
+VirusTotal registration and TLS certificate values are stored observations, not fresh registry or TLS verification.
+The HTML report includes full registration and certificate context, DNS evidence, source links and limitations.
+Raw sanitized responses and all query timestamps are saved in results.json.
+
+REFERENCES
+HackerTarget: https://hackertarget.com/dns-lookup/
+Shodan: https://book.shodan.io/developer-apis/internetdb/
+VirusTotal: https://docs.virustotal.com/reference/domain-info
+IPinfo: https://support.ipinfo.io/hc/en-us/articles/34121895556242-Legacy-Free-API-vs-IPinfo-Lite
+AbuseIPDB: https://docs.abuseipdb.com/
+Google DNS: https://developers.google.com/speed/public-dns/docs/doh/json
+Cloudflare DNS: https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/
+IP address data attribution: https://ipinfo.io
+
+
+EXPANDED SOURCE COLLECTION
+Original observation window: 2026-11-21T16:43:33+00:00
+New collection: 2026-11-21T16:55:07+00:00 to 2026-11-21T16:56:53+00:00
+
+ALL TOOLS AND WEBSITES
+HackerTarget | DNS records | Free DNS JSON API; no API key | OK | 2 | 2 | https://hackertarget.com/dns-lookup/ | 2026-11-21T16:43:33+00:00 | Saved observation window; not refreshed in the expansion
+Shodan | Indexed ports, CPEs and CVEs | InternetDB public API; no API key | OK | 5 | 5 | https://book.shodan.io/developer-apis/internetdb/ | 2026-11-21T16:43:33+00:00 | Saved observation window; not refreshed in the expansion
+VirusTotal | Domain verdicts and stored TLS | API key | OK | 2 | 2 | https://docs.virustotal.com/reference/domain-info | 2026-11-21T16:43:33+00:00 | Saved observation window; not refreshed in the expansion
+IPinfo | IP location and ASN | Legacy public endpoint; no API key | OK | 5 | 5 | https://support.ipinfo.io/hc/en-us/articles/34121895556242-Legacy-Free-API-vs-IPinfo-Lite | 2026-11-21T16:43:33+00:00 | Saved observation window; not refreshed in the expansion
+AbuseIPDB | IP abuse reports | API key | OK | 5 | 5 | https://docs.abuseipdb.com/ | 2026-11-21T16:43:33+00:00 | Saved observation window; not refreshed in the expansion
+Google DNS | DNS baseline and PTR | Public DNS API | OK | 26 | 26 | https://developers.google.com/speed/public-dns/docs/doh/json | 2026-11-21T16:43:33+00:00 | Saved observation window; not refreshed in the expansion
+Cloudflare DNS | DNS resolver comparison | Public DNS API | OK | 21 | 21 | https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/ | 2026-11-21T16:43:33+00:00 | Saved observation window; not refreshed in the expansion
+IANA RDAP bootstrap | Registration discovery | Public HTTPS; no key | OK | 1 | 1 | https://data.iana.org/rdap/dns.json | 2026-11-21T16:55:07+00:00 | 
+Registry RDAP | Domain registration (.org / PIR) | Public HTTPS; no key | OK | 1 | 1 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org | 2026-11-21T16:55:07+00:00 | 
+RIPE Database RDAP | IP allocation | Public HTTPS; no key | OK | 5 | 5 | https://rdap.db.ripe.net/ | 2026-11-21T16:55:07+00:00 | 
+RIPEstat | BGP and RPKI | Public HTTPS; no key | OK | 6 | 6 | https://stat.ripe.net/docs/data-api/ | 2026-11-21T16:55:07+00:00 | 
+crt.sh | Certificate Transparency | Public HTTPS; no key | UNAVAILABLE | 2 | 0 | https://crt.sh/ | 2026-11-21T16:55:07+00:00 | NETWORK_ERROR: Network, TLS or timeout failure.
+Cert Spotter | Certificate Transparency | Public HTTPS; no key | OK | 1 | 1 | https://sslmate.com/help/reference/ct_search_api_v1 | 2026-11-21T16:55:07+00:00 | 
+IPwho.is | Additional IP geolocation | Public HTTPS; no key | OK | 5 | 5 | https://ipwhois.io/documentation | 2026-11-21T16:55:07+00:00 | 
+urlscan.io | Existing public scan index | Public HTTPS; no key | OK | 1 | 1 | https://urlscan.io/search/ | 2026-11-21T16:55:07+00:00 | 
+Internet Archive | Archive availability | Public HTTPS; no key | OK | 1 | 1 | https://archive.org/help/wayback_api.php | 2026-11-21T16:55:07+00:00 | 
+Website HTTPS and TLS | Direct public metadata | Public HTTPS; no key | OK | 4 | 4 | https://www.hackthissite.org/ | 2026-11-21T16:55:07+00:00 | 
+
+Fresh registry registration record
+The registry response identifies hackthissite.org, registrar names Porkbun LLC, status values ["client delete prohibited", "client transfer prohibited"], and secureDNS {"delegationSigned": false, "maxSigLife": 1}. Registration dates, expiry and status codes are reproduced in the evidence table. Registry country or contact redactions are not geolocation or ownership proof.
+
+IP allocation for 137.74.187.100
+The returned range is 137.74.187.96 through 137.74.187.127, network name OVH_113911647, registry country NL. This is registry allocation metadata; its country field can differ from the physical location of a server.
+
+Routing observation network-info 137.74.187.100
+RIPE RIS reports prefix 137.74.0.0/16 and origin ASNs ["16276"]. This is an observed route announcement, distinct from IP registry allocation or commercial geolocation.
+
+IP allocation for 137.74.187.101
+The returned range is 137.74.187.96 through 137.74.187.127, network name OVH_113911647, registry country NL. This is registry allocation metadata; its country field can differ from the physical location of a server.
+
+Routing observation network-info 137.74.187.101
+RIPE RIS reports prefix 137.74.0.0/16 and origin ASNs ["16276"]. This is an observed route announcement, distinct from IP registry allocation or commercial geolocation.
+
+IP allocation for 137.74.187.102
+The returned range is 137.74.187.96 through 137.74.187.127, network name OVH_113911647, registry country NL. This is registry allocation metadata; its country field can differ from the physical location of a server.
+
+Routing observation network-info 137.74.187.102
+RIPE RIS reports prefix 137.74.0.0/16 and origin ASNs ["16276"]. This is an observed route announcement, distinct from IP registry allocation or commercial geolocation.
+
+IP allocation for 137.74.187.103
+The returned range is 137.74.187.96 through 137.74.187.127, network name OVH_113911647, registry country NL. This is registry allocation metadata; its country field can differ from the physical location of a server.
+
+Routing observation network-info 137.74.187.103
+RIPE RIS reports prefix 137.74.0.0/16 and origin ASNs ["16276"]. This is an observed route announcement, distinct from IP registry allocation or commercial geolocation.
+
+IP allocation for 137.74.187.104
+The returned range is 137.74.187.96 through 137.74.187.127, network name OVH_113911647, registry country NL. This is registry allocation metadata; its country field can differ from the physical location of a server.
+
+Routing observation network-info 137.74.187.104
+RIPE RIS reports prefix 137.74.0.0/16 and origin ASNs ["16276"]. This is an observed route announcement, distinct from IP registry allocation or commercial geolocation.
+
+crt.sh Unexpired indexed certificates for hackthissite.org
+Status NETWORK_ERROR: Network, TLS or timeout failure. This source supplies no target-data conclusion for this query.
+
+Existing urlscan records
+The public search returned 10 records, with total metadata 28. The saved page IPs, countries and scan timestamps describe existing third-party observations. No new scan was submitted, and these results are not fresh website checks.
+
+Archived homepage availability
+The availability API returned available=True, timestamp=20261116233803, snapshot URL=http://web.archive.org/web/20261116233803/https://www.hackthissite.org/. Only availability metadata was queried; archived content was not fetched or compared.
+
+Current HTTP metadata
+The homepage returned title Hack This Site. Security-related response headers and script references are listed below. A missing header is limited to this one response and is not, by itself, proof of an exploitable issue. Script URLs alone do not verify a deployed library's version.
+
+CSP response interpretation
+The returned CSP defines child-src, form-action, report-uri, upgrade-insecure-requests. Directives absent from that header: default-src, script-src, frame-ancestors. default-src supplies fallback restrictions for fetch directives, whereas frame-ancestors has no default-src fallback. This is a static header observation, not a test of exploitability or every possible in-page policy. Reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy
+
+HSTS response interpretation
+The server returned max-age=31536000; includeSubDomains; preload. The preload token alone does not demonstrate inclusion in a browser preload list. This run did not query that list. Reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+
+Public file robots.txt
+The HTTPS request succeeded. The returned content assessment appears in the evidence table. robots.txt rules express crawler preferences, not access controls or authorization to retrieve restricted paths. No listed paths were followed.
+
+Public file security.txt
+The HTTPS request succeeded. The returned content assessment appears in the evidence table. robots.txt rules express crawler preferences, not access controls or authorization to retrieve restricted paths. No listed paths were followed.
+
+security.txt format observations
+no Expires field was returned; the Contact value is a bare address without a URI scheme. RFC 9116 requires Contact URI syntax and an Expires field. This is a file-format observation, not a website compromise finding. Reference: https://www.rfc-editor.org/rfc/rfc9116.html
+
+RPKI origin validation
+For rpki-validation AS16276 137.74.0.0/16, the validator returned valid. Description: not returned. RPKI origin validity concerns prefix/ASN authorization. It does not prove website safety, validate the full AS path or rule out outages.
+
+Current TLS connection
+A verified connection to www.hackthissite.org reached 137.74.187.104, negotiated TLSv1.2 with cipher ["ECDHE-RSA-AES256-GCM-SHA384", "TLSv1.2", 256]. Certificate data in the table is from this new connection. It samples one address and one negotiated protocol, not every server or every supported TLS version.
+
+Certificate Transparency fallback index
+Cert Spotter returned 13 unexpired issuance objects on the first API page, with 12 distinct matching DNS names. No subsequent pages or historical expired issuances were requested. These are certificate-index observations, not a live-host inventory or evidence of current ownership. The full names are listed separately.
+
+crt.sh Exact-name unexpired certificates for hackthissite.org
+Status NETWORK_ERROR: Network, TLS or timeout failure. This source supplies no target-data conclusion for this query.
+
+Geolocation cross-check 137.74.187.100
+IPwho.is returned FR, Roubaix, network {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"}. The saved IPinfo observation was FR, Roubaix. Provider agreement or disagreement is recorded without treating either database as precise physical-location proof; their upstream data sources were not audited.
+
+Geolocation cross-check 137.74.187.101
+IPwho.is returned FR, Roubaix, network {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"}. The saved IPinfo observation was FR, Roubaix. Provider agreement or disagreement is recorded without treating either database as precise physical-location proof; their upstream data sources were not audited.
+
+Geolocation cross-check 137.74.187.102
+IPwho.is returned FR, Roubaix, network {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"}. The saved IPinfo observation was FR, Roubaix. Provider agreement or disagreement is recorded without treating either database as precise physical-location proof; their upstream data sources were not audited.
+
+Geolocation cross-check 137.74.187.103
+IPwho.is returned FR, Roubaix, network {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"}. The saved IPinfo observation was FR, Roubaix. Provider agreement or disagreement is recorded without treating either database as precise physical-location proof; their upstream data sources were not audited.
+
+Geolocation cross-check 137.74.187.104
+IPwho.is returned FR, Roubaix, network {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"}. The saved IPinfo observation was FR, Roubaix. Provider agreement or disagreement is recorded without treating either database as precise physical-location proof; their upstream data sources were not audited.
+
+FULL ADDITIONAL FIELDS
+IANA RDAP bootstrap | .org endpoint discovery | Bootstrap publication | 2026-11-20T23:00:03Z | OK | 200 | 2026-11-21T16:55:07+00:00 | https://data.iana.org/rdap/dns.json
+IANA RDAP bootstrap | .org endpoint discovery | Purpose | RDAP endpoint discovery; not a target security observation | OK | 200 | 2026-11-21T16:55:07+00:00 | https://data.iana.org/rdap/dns.json
+Registry RDAP | hackthissite.org | Domain | hackthissite.org | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+Registry RDAP | hackthissite.org | Domain status | ["client delete prohibited", "client transfer prohibited"] | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+Registry RDAP | hackthissite.org | Registrar | ["Porkbun LLC"] | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+Registry RDAP | hackthissite.org | Nameservers | ["c.ns.buddyns.com", "f.ns.buddyns.com", "g.ns.buddyns.com", "h.ns.buddyns.com", "j.ns.buddyns.com"] | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+Registry RDAP | hackthissite.org | Secure DNS | {"delegationSigned": false, "maxSigLife": 1} | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+Registry RDAP | hackthissite.org | Event transfer | 2025-07-10T23:08:27.812Z | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+Registry RDAP | hackthissite.org | Event expiration | 2027-08-10T15:01:25.621Z | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+Registry RDAP | hackthissite.org | Event registration | 2003-08-10T15:01:25.621Z | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+Registry RDAP | hackthissite.org | Event last changed | 2026-08-15T11:34:40.224Z | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+Registry RDAP | hackthissite.org | Event last update of RDAP database | 2026-11-21T16:55:08.525Z | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.publicinterestregistry.org/rdap/domain/hackthissite.org
+RIPE Database RDAP | 137.74.187.100 | Network handle | 137.74.187.96 - 137.74.187.127 | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.db.ripe.net/ip/137.74.187.100
+RIPE Database RDAP | 137.74.187.100 | Network name | OVH_113911647 | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.db.ripe.net/ip/137.74.187.100
+RIPE Database RDAP | 137.74.187.100 | Start address | 137.74.187.96 | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.db.ripe.net/ip/137.74.187.100
+RIPE Database RDAP | 137.74.187.100 | End address | 137.74.187.127 | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.db.ripe.net/ip/137.74.187.100
+RIPE Database RDAP | 137.74.187.100 | Registry country | NL | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.db.ripe.net/ip/137.74.187.100
+RIPE Database RDAP | 137.74.187.100 | IP version | v4 | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.db.ripe.net/ip/137.74.187.100
+RIPE Database RDAP | 137.74.187.100 | Network type | ASSIGNED PA | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.db.ripe.net/ip/137.74.187.100
+RIPE Database RDAP | 137.74.187.100 | Allocation status | ["active"] | OK | 200 | 2026-11-21T16:55:07+00:00 | https://rdap.db.ripe.net/ip/137.74.187.100
+RIPEstat | network-info 137.74.187.100 | Observed prefix | 137.74.0.0/16 | OK | 200 | 2026-11-21T16:55:07+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.100&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.100 | Observed origin ASNs | ["16276"] | OK | 200 | 2026-11-21T16:55:07+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.100&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.100 | Data time | 2026-11-21T16:55:08.637068 | OK | 200 | 2026-11-21T16:55:07+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.100&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.100 | Query status | ok | OK | 200 | 2026-11-21T16:55:07+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.100&sourceapp=osint-class-task
+RIPE Database RDAP | 137.74.187.101 | Network handle | 137.74.187.96 - 137.74.187.127 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.101
+RIPE Database RDAP | 137.74.187.101 | Network name | OVH_113911647 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.101
+RIPE Database RDAP | 137.74.187.101 | Start address | 137.74.187.96 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.101
+RIPE Database RDAP | 137.74.187.101 | End address | 137.74.187.127 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.101
+RIPE Database RDAP | 137.74.187.101 | Registry country | NL | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.101
+RIPE Database RDAP | 137.74.187.101 | IP version | v4 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.101
+RIPE Database RDAP | 137.74.187.101 | Network type | ASSIGNED PA | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.101
+RIPE Database RDAP | 137.74.187.101 | Allocation status | ["active"] | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.101
+RIPEstat | network-info 137.74.187.101 | Observed prefix | 137.74.0.0/16 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.101&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.101 | Observed origin ASNs | ["16276"] | OK | 200 | 2026-11-21T16:55:08+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.101&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.101 | Data time | 2026-11-21T16:55:09.156602 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.101&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.101 | Query status | ok | OK | 200 | 2026-11-21T16:55:08+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.101&sourceapp=osint-class-task
+RIPE Database RDAP | 137.74.187.102 | Network handle | 137.74.187.96 - 137.74.187.127 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.102
+RIPE Database RDAP | 137.74.187.102 | Network name | OVH_113911647 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.102
+RIPE Database RDAP | 137.74.187.102 | Start address | 137.74.187.96 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.102
+RIPE Database RDAP | 137.74.187.102 | End address | 137.74.187.127 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.102
+RIPE Database RDAP | 137.74.187.102 | Registry country | NL | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.102
+RIPE Database RDAP | 137.74.187.102 | IP version | v4 | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.102
+RIPE Database RDAP | 137.74.187.102 | Network type | ASSIGNED PA | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.102
+RIPE Database RDAP | 137.74.187.102 | Allocation status | ["active"] | OK | 200 | 2026-11-21T16:55:08+00:00 | https://rdap.db.ripe.net/ip/137.74.187.102
+RIPEstat | network-info 137.74.187.102 | Observed prefix | 137.74.0.0/16 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.102&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.102 | Observed origin ASNs | ["16276"] | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.102&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.102 | Data time | 2026-11-21T16:55:09.491547 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.102&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.102 | Query status | ok | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.102&sourceapp=osint-class-task
+RIPE Database RDAP | 137.74.187.103 | Network handle | 137.74.187.96 - 137.74.187.127 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.103
+RIPE Database RDAP | 137.74.187.103 | Network name | OVH_113911647 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.103
+RIPE Database RDAP | 137.74.187.103 | Start address | 137.74.187.96 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.103
+RIPE Database RDAP | 137.74.187.103 | End address | 137.74.187.127 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.103
+RIPE Database RDAP | 137.74.187.103 | Registry country | NL | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.103
+RIPE Database RDAP | 137.74.187.103 | IP version | v4 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.103
+RIPE Database RDAP | 137.74.187.103 | Network type | ASSIGNED PA | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.103
+RIPE Database RDAP | 137.74.187.103 | Allocation status | ["active"] | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.103
+RIPEstat | network-info 137.74.187.103 | Observed prefix | 137.74.0.0/16 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.103&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.103 | Observed origin ASNs | ["16276"] | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.103&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.103 | Data time | 2026-11-21T16:55:09.679205 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.103&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.103 | Query status | ok | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.103&sourceapp=osint-class-task
+RIPE Database RDAP | 137.74.187.104 | Network handle | 137.74.187.96 - 137.74.187.127 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.104
+RIPE Database RDAP | 137.74.187.104 | Network name | OVH_113911647 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.104
+RIPE Database RDAP | 137.74.187.104 | Start address | 137.74.187.96 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.104
+RIPE Database RDAP | 137.74.187.104 | End address | 137.74.187.127 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.104
+RIPE Database RDAP | 137.74.187.104 | Registry country | NL | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.104
+RIPE Database RDAP | 137.74.187.104 | IP version | v4 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.104
+RIPE Database RDAP | 137.74.187.104 | Network type | ASSIGNED PA | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.104
+RIPE Database RDAP | 137.74.187.104 | Allocation status | ["active"] | OK | 200 | 2026-11-21T16:55:09+00:00 | https://rdap.db.ripe.net/ip/137.74.187.104
+RIPEstat | network-info 137.74.187.104 | Observed prefix | 137.74.0.0/16 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.104&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.104 | Observed origin ASNs | ["16276"] | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.104&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.104 | Data time | 2026-11-21T16:55:10.675774 | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.104&sourceapp=osint-class-task
+RIPEstat | network-info 137.74.187.104 | Query status | ok | OK | 200 | 2026-11-21T16:55:09+00:00 | https://stat.ripe.net/data/network-info/data.json?resource=137.74.187.104&sourceapp=osint-class-task
+crt.sh | Unexpired indexed certificates for hackthissite.org | Query status | NETWORK_ERROR: Network, TLS or timeout failure. | NETWORK_ERROR | None | 2026-11-21T16:55:09+00:00 | https://crt.sh/?q=%25.hackthissite.org&output=json&exclude=expired
+urlscan.io | Existing results for host and apex | Search total | 28 | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Rows returned | 10 | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | More results | False | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 1 | {"url": "https://www.hackthissite.org/", "ip": "137.74.187.100", "country": "FR", "asn": "AS16276", "scan_time": "2026-11-13T19:26:20.137Z", "result_url": "https://urlscan.io/api/v1/result/01a1d65f-a7eb-76de-acf9-ac1031d3d1de/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 2 | {"url": "https://hackthissite.org/", "ip": "137.74.187.101", "country": "FR", "asn": "AS16276", "scan_time": "2026-10-27T14:10:41.983Z", "result_url": "https://urlscan.io/api/v1/result/01a17db2-d8db-742a-8e71-de3e7f737196/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 3 | {"url": "https://hackthissite.org/", "ip": "137.74.187.104", "country": "FR", "asn": "AS16276", "scan_time": "2026-10-27T14:03:22.192Z", "result_url": "https://urlscan.io/api/v1/result/01a17dac-1cbb-77ec-89c0-c2dea8d226fc/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 4 | {"url": "https://hackthissite.org/", "ip": "137.74.187.104", "country": "FR", "asn": "AS16276", "scan_time": "2026-10-27T14:02:45.477Z", "result_url": "https://urlscan.io/api/v1/result/01a17dab-9446-7129-95b6-0f388f2d187d/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 5 | {"url": "https://hackthissite.org/", "ip": "137.74.187.101", "country": "FR", "asn": "AS16276", "scan_time": "2026-10-27T14:02:41.309Z", "result_url": "https://urlscan.io/api/v1/result/01a17dab-83fa-71cd-a790-aee5bad8c810/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 6 | {"url": "https://hackthissite.org/", "ip": "137.74.187.102", "country": "FR", "asn": "AS16276", "scan_time": "2026-10-27T14:02:13.703Z", "result_url": "https://urlscan.io/api/v1/result/01a17dab-16d2-76c0-b57c-27c759bb6d4e/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 7 | {"url": "https://hackthissite.org/", "ip": "137.74.187.101", "country": "FR", "asn": "AS16276", "scan_time": "2026-10-27T14:02:04.325Z", "result_url": "https://urlscan.io/api/v1/result/01a17daa-f397-775a-b354-16e9ad518a89/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 8 | {"url": "https://hackthissite.org/", "ip": "137.74.187.101", "country": "FR", "asn": "AS16276", "scan_time": "2026-10-27T14:01:47.127Z", "result_url": "https://urlscan.io/api/v1/result/01a17daa-ac86-7342-af29-efa4330833b1/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 9 | {"url": "https://hackthissite.org/", "ip": "137.74.187.102", "country": "FR", "asn": "AS16276", "scan_time": "2026-10-27T14:01:39.990Z", "result_url": "https://urlscan.io/api/v1/result/01a17daa-94f2-73dc-a73e-a76974eda07c/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+urlscan.io | Existing results for host and apex | Result 10 | {"url": "https://hackthissite.org/", "ip": "137.74.187.104", "country": "FR", "asn": "AS16276", "scan_time": "2026-10-27T14:01:33.335Z", "result_url": "https://urlscan.io/api/v1/result/01a17daa-6f87-7762-bf06-9691c13289bb/"} | OK | 200 | 2026-11-21T16:55:10+00:00 | https://urlscan.io/api/v1/search/?q=page.domain%3Ahackthissite.org+OR+page.domain%3Awww.hackthissite.org&size=10
+Internet Archive | Archive availability for www.hackthissite.org | Archived snapshot available | True | OK | 200 | 2026-11-21T16:55:10+00:00 | https://archive.org/wayback/available?url=https%3A%2F%2Fwww.hackthissite.org%2F
+Internet Archive | Archive availability for www.hackthissite.org | Snapshot timestamp | 20261116233803 | OK | 200 | 2026-11-21T16:55:10+00:00 | https://archive.org/wayback/available?url=https%3A%2F%2Fwww.hackthissite.org%2F
+Internet Archive | Archive availability for www.hackthissite.org | Archived URL | http://web.archive.org/web/20261116233803/https://www.hackthissite.org/ | OK | 200 | 2026-11-21T16:55:10+00:00 | https://archive.org/wayback/available?url=https%3A%2F%2Fwww.hackthissite.org%2F
+Internet Archive | Archive availability for www.hackthissite.org | Archived response status | 200 | OK | 200 | 2026-11-21T16:55:10+00:00 | https://archive.org/wayback/available?url=https%3A%2F%2Fwww.hackthissite.org%2F
+Website HTTPS and TLS | Homepage headers and title | Page title | Hack This Site | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Script URLs | ["https://data.htscdn.org/js/jquery-1.8.1.min.js"] | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Cookie attributes | ["HackThisSite;  expires=Sun, 22-Nov-2026 16:55:12 GMT; path=/"] | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Header server | HackThisSite | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Header content-type | text/html | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Header strict-transport-security | max-age=31536000; includeSubDomains; preload | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Header content-security-policy | child-src 'self' hackthissite.org *.hackthissite.org htscdn.org *.htscdn.org discord.com; form-action 'self' hackthissite.org *.hackthissite.org htscdn.org *.htscdn.org; upgrade-insecure-requests; report-uri https://hackthissite.report-uri.com/r/d/csp/enforce | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Header content-security-policy-report-only | Not present in this response | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Header x-frame-options | Not present in this response | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Header x-content-type-options | Not present in this response | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Header referrer-policy | origin-when-cross-origin | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | Homepage headers and title | Header permissions-policy | Not present in this response | OK | 200 | 2026-11-21T16:55:10+00:00 | https://www.hackthissite.org/
+Website HTTPS and TLS | robots.txt | Published file contents | User-agent: *
+Disallow: /missions/
+Disallow: /killing/all/humans/
+ | OK | 200 | 2026-11-21T16:55:12+00:00 | https://www.hackthissite.org/robots.txt
+Website HTTPS and TLS | security.txt | Published file contents | Contact: staff@hackthissite.org
+Preferred-Languages: en
+Canonical: https://www.hackthissite.org/.well-known/security.txt
+OpenBugBounty: https://openbugbounty.org/bugbounty/hackthissite/ | OK | 200 | 2026-11-21T16:55:13+00:00 | https://www.hackthissite.org/.well-known/security.txt
+RIPEstat | rpki-validation AS16276 137.74.0.0/16 | Prefix | 137.74.0.0/16 | OK | 200 | 2026-11-21T16:55:22+00:00 | https://stat.ripe.net/data/rpki-validation/data.json?resource=16276&prefix=137.74.0.0%2F16&sourceapp=osint-class-task
+RIPEstat | rpki-validation AS16276 137.74.0.0/16 | Origin ASN | 16276 | OK | 200 | 2026-11-21T16:55:22+00:00 | https://stat.ripe.net/data/rpki-validation/data.json?resource=16276&prefix=137.74.0.0%2F16&sourceapp=osint-class-task
+RIPEstat | rpki-validation AS16276 137.74.0.0/16 | RPKI state | valid | OK | 200 | 2026-11-21T16:55:22+00:00 | https://stat.ripe.net/data/rpki-validation/data.json?resource=16276&prefix=137.74.0.0%2F16&sourceapp=osint-class-task
+RIPEstat | rpki-validation AS16276 137.74.0.0/16 | Validator description | Not provided | OK | 200 | 2026-11-21T16:55:22+00:00 | https://stat.ripe.net/data/rpki-validation/data.json?resource=16276&prefix=137.74.0.0%2F16&sourceapp=osint-class-task
+RIPEstat | rpki-validation AS16276 137.74.0.0/16 | Validating ROAs | [{"origin": "16276", "prefix": "137.74.0.0/16", "validity": "valid", "max_length": 16}] | OK | 200 | 2026-11-21T16:55:22+00:00 | https://stat.ripe.net/data/rpki-validation/data.json?resource=16276&prefix=137.74.0.0%2F16&sourceapp=osint-class-task
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Connected IP | 137.74.187.104 | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Negotiated TLS version | TLSv1.2 | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Negotiated cipher | ["ECDHE-RSA-AES256-GCM-SHA384", "TLSv1.2", 256] | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Certificate issuer | [[["countryName", "GR"]], [["organizationName", "Hellenic Academic and Research Institutions CA"]], [["commonName", "HARICA DV TLS RSA"]]] | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Certificate subject | [[["commonName", "hackthisjogneh42n5o7gbzrewxee3vyu6ex37ukyvdw6jm66npakiyd.onion"]]] | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Certificate SAN | [["DNS", "hackthissite.org"], ["DNS", "www.hackthissite.org"], ["DNS", "hackthisjogneh42n5o7gbzrewxee3vyu6ex37ukyvdw6jm66npakiyd.onion"]] | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Certificate not before | Oct 10 18:51:41 2026 GMT | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Certificate not after | Apr 27 18:51:40 2027 GMT | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Leaf certificate SHA256 | 1cb7d35eb0b6c246dc7dbc5032e071c9f567008f42663c106ac7869b6928ecef | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Website HTTPS and TLS | TLS handshake www.hackthissite.org | Validation scope | Default client trust store and hostname checks for this one connection; no separate revocation or full configuration audit | OK | None | 2026-11-21T16:55:22+00:00 | https://www.hackthissite.org:443/
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance objects returned | 13 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Matching DNS name count | 12 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Scope | First API page of unexpired issuances; not a complete historical inventory | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 1 | {"id": "16820726256", "issuer": "C=US, O=Let's Encrypt, CN=YR1", "not_before": "2026-08-27T15:25:20Z", "not_after": "2026-11-25T15:25:19Z", "dns_names": ["ctf.hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 2 | {"id": "16897876935", "issuer": "C=US, O=Let's Encrypt, CN=YR2", "not_before": "2026-08-31T03:19:31Z", "not_after": "2026-11-29T03:19:30Z", "dns_names": ["irc-v6.hackthissite.org", "irc.hackthissite.org", "lille.irc-v6.hackthissite.org", "lille.irc.hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 3 | {"id": "17418322194", "issuer": "C=US, O=Let's Encrypt, CN=YE1", "not_before": "2026-09-26T01:43:23Z", "not_after": "2026-12-25T01:43:22Z", "dns_names": ["*.hackthissite.org", "hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 4 | {"id": "17435960203", "issuer": "C=US, O=Let's Encrypt, CN=YR2", "not_before": "2026-09-27T01:41:35Z", "not_after": "2026-12-26T01:41:34Z", "dns_names": ["*.hackthissite.org", "hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 5 | {"id": "17708740384", "issuer": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=HARICA DV TLS RSA", "not_before": "2026-10-10T18:51:41Z", "not_after": "2027-04-27T18:51:40Z", "dns_names": ["hackthisjogneh42n5o7gbzrewxee3vyu6ex37ukyvdw6jm66npakiyd.onion", "hackthissite.org", "www.hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 6 | {"id": "17713115854", "issuer": "C=US, O=Let's Encrypt, CN=YR1", "not_before": "2026-10-11T00:02:23Z", "not_after": "2027-01-09T00:02:22Z", "dns_names": ["irc-v6.hackthissite.org", "irc.hackthissite.org", "wolf.irc-v6.hackthissite.org", "wolf.irc.hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 7 | {"id": "17817886339", "issuer": "C=US, O=Let's Encrypt, CN=YE1", "not_before": "2026-10-16T10:53:50Z", "not_after": "2026-11-30T10:53:49Z", "dns_names": ["status.hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 8 | {"id": "17859803935", "issuer": "C=US, O=Let's Encrypt, CN=YR2", "not_before": "2026-10-19T00:08:49Z", "not_after": "2027-01-17T00:08:48Z", "dns_names": ["h5ai.hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 9 | {"id": "17987525970", "issuer": "C=US, O=Let's Encrypt, CN=YE1", "not_before": "2026-10-26T01:43:26Z", "not_after": "2027-01-24T01:43:25Z", "dns_names": ["*.hackthissite.org", "hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 10 | {"id": "17999052036", "issuer": "C=US, O=Let's Encrypt, CN=YR1", "not_before": "2026-10-26T17:12:49Z", "not_after": "2027-01-24T17:12:48Z", "dns_names": ["ctf.hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 11 | {"id": "18005919403", "issuer": "C=US, O=Let's Encrypt, CN=YR1", "not_before": "2026-10-27T01:41:35Z", "not_after": "2027-01-25T01:41:34Z", "dns_names": ["*.hackthissite.org", "hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 12 | {"id": "18083163569", "issuer": "C=US, O=Let's Encrypt, CN=YR2", "not_before": "2026-10-31T03:20:03Z", "not_after": "2027-01-29T03:20:02Z", "dns_names": ["irc-v6.hackthissite.org", "irc.hackthissite.org", "lille.irc-v6.hackthissite.org", "lille.irc.hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+Cert Spotter | Unexpired certificate issuances for hackthissite.org | Issuance 13 | {"id": "18393962651", "issuer": "C=US, O=Let's Encrypt, CN=YE2", "not_before": "2026-11-15T10:11:33Z", "not_after": "2026-12-30T10:11:32Z", "dns_names": ["status.hackthissite.org"]} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://api.certspotter.com/v1/issuances?domain=hackthissite.org&include_subdomains=true&expand=dns_names&expand=issuer
+crt.sh | Exact-name unexpired certificates for hackthissite.org | Query status | NETWORK_ERROR: Network, TLS or timeout failure. | NETWORK_ERROR | None | 2026-11-21T16:56:33+00:00 | https://crt.sh/?q=hackthissite.org&output=json&exclude=expired
+IPwho.is | 137.74.187.100 | ip | 137.74.187.100 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | success | True | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | type | IPv4 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | country | France | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | country_code | FR | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | region | Hauts-de-France | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | city | Roubaix | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | latitude | 50.6942104 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | longitude | 3.1745629 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | connection | {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.100 | timezone | {"id": "Europe/Paris", "abbr": "CET", "is_dst": false, "offset": 3600, "utc": "+01:00"} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.100
+IPwho.is | 137.74.187.101 | ip | 137.74.187.101 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | success | True | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | type | IPv4 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | country | France | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | country_code | FR | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | region | Hauts-de-France | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | city | Roubaix | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | latitude | 50.6942104 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | longitude | 3.1745629 | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | connection | {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.101 | timezone | {"id": "Europe/Paris", "abbr": "CET", "is_dst": false, "offset": 3600, "utc": "+01:00"} | OK | 200 | 2026-11-21T16:56:33+00:00 | https://ipwho.is/137.74.187.101
+IPwho.is | 137.74.187.102 | ip | 137.74.187.102 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | success | True | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | type | IPv4 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | country | France | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | country_code | FR | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | region | Hauts-de-France | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | city | Roubaix | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | latitude | 50.6942104 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | longitude | 3.1745629 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | connection | {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"} | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.102 | timezone | {"id": "Europe/Paris", "abbr": "CET", "is_dst": false, "offset": 3600, "utc": "+01:00"} | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.102
+IPwho.is | 137.74.187.103 | ip | 137.74.187.103 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | success | True | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | type | IPv4 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | country | France | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | country_code | FR | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | region | Hauts-de-France | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | city | Roubaix | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | latitude | 50.6942104 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | longitude | 3.1745629 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | connection | {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"} | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.103 | timezone | {"id": "Europe/Paris", "abbr": "CET", "is_dst": false, "offset": 3600, "utc": "+01:00"} | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.103
+IPwho.is | 137.74.187.104 | ip | 137.74.187.104 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | success | True | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | type | IPv4 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | country | France | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | country_code | FR | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | region | Hauts-de-France | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | city | Roubaix | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | latitude | 50.6942104 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | longitude | 3.1745629 | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | connection | {"asn": 16276, "org": "OVH SAS", "isp": "OVH SAS", "domain": "ovh.net"} | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+IPwho.is | 137.74.187.104 | timezone | {"id": "Europe/Paris", "abbr": "CET", "is_dst": false, "offset": 3600, "utc": "+01:00"} | OK | 200 | 2026-11-21T16:56:34+00:00 | https://ipwho.is/137.74.187.104
+
+CERTIFICATE INDEX NAMES
+*.hackthissite.org
+ctf.hackthissite.org
+h5ai.hackthissite.org
+hackthissite.org
+irc-v6.hackthissite.org
+irc.hackthissite.org
+lille.irc-v6.hackthissite.org
+lille.irc.hackthissite.org
+status.hackthissite.org
+wolf.irc-v6.hackthissite.org
+wolf.irc.hackthissite.org
+www.hackthissite.org
